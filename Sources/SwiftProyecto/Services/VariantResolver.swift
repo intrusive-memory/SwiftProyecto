@@ -157,6 +157,7 @@ public class VariantResolver {
       preGenerateHook: resolvedPreGenerateHook,
       postGenerateHook: resolvedPostGenerateHook,
       tts: resolvedTTS,
+      context: variant.context ?? master.context,
       schemaVersion: master.schemaVersion,
       projectType: variant.projectType ?? master.projectType,
       seasons: master.seasons,  // Preserve master's season definitions

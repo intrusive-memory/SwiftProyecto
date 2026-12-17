@@ -70,6 +70,12 @@ The front matter is delimited by `---` markers and contains YAML key-value pairs
 | `preGenerateHook` | String | Shell command to run before generation |
 | `postGenerateHook` | String | Shell command to run after generation |
 
+### Format Context (Optional, Defaulted on Write)
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `context` | Array of `name: url` pairs | `[PROJECT.md: "https://github.com/intrusive-memory/SwiftProyecto/blob/main/Docs/PROJECT_MD_REFERENCE.md"]` | Ordered list of pointers to metadata and content format specifications used by the project. Each item is a single `name: url` key-value pair — reference the URL for any and all format metadata rather than duplicating version/description fields in `PROJECT.md`. The `PROJECT.md` reference is the default first member. |
+
 ### Schema Version
 
 | Field | Type | Description |
@@ -132,6 +138,24 @@ filePattern:
 ---
 ```
 
+### Project with Format Context (`context`)
+
+Each entry is a single `name: url` pair pointing to the canonical specification or repository for a format used in the project. The `PROJECT.md` reference is always the default first member (prepended automatically on resolution and generation if omitted).
+
+```yaml
+---
+type: project
+schemaVersion: 5
+title: "Audio Drama Project"
+author: "Jane Showrunner"
+created: 2026-03-01T00:00:00Z
+context:
+  - PROJECT.md: "https://github.com/intrusive-memory/SwiftProyecto/blob/main/Docs/PROJECT_MD_REFERENCE.md"
+  - VOX: "https://github.com/intrusive-memory/vox-format"
+  - GLOSA: "https://github.com/intrusive-memory/glosa-av"
+---
+```
+
 ### Project with Workflow Hooks
 
 ```yaml
@@ -190,6 +214,7 @@ myapp:
 ### Optional Fields
 - `season`, `episodes` must be positive integers if specified
 - `filePattern` can be a single string or array of strings
+- `context` entries must each have a non-empty `name`, non-empty `url`, and unique names (case-insensitive); URLs without a scheme produce a warning
 
 ### Legacy `cast:` Block
 - A `cast:` block in an older file is **not** an error: `proyecto validate` warns (pointing at `proyecto migrate`) but never mutates, and still exits 0
@@ -222,7 +247,7 @@ audioDir: season-2/audio
 
 1. **Always validate required fields** before parsing: `type`, `title`, `author`, `created`
 2. **Cast lives in CAST.md** — read it via SwiftReparto, never from PROJECT.md front matter
-3. **Use resolved accessors** in code: `frontMatter.resolvedEpisodesDir`, `resolvedFilePatterns` (handle defaults)
+3. **Use resolved accessors** in code: `frontMatter.resolvedEpisodesDir`, `resolvedFilePatterns`, `resolvedContext` (handle defaults; `resolvedContext` always starts with the `PROJECT.md` reference)
 4. **File patterns**: Normalize to array with `.patterns` property for consistent handling
 5. **App settings**: Use `frontMatter.settings(for: MySettings.self)` for type-safe access
 

@@ -167,6 +167,14 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
   /// Optional style configuration for visual and aesthetic representation
   public let style: Style?
 
+  // MARK: - Format Context References
+
+  /// Ordered list of format specification pointers (`name: url` pairs) used by this project.
+  ///
+  /// When absent or when the `PROJECT.md` reference is not explicitly listed,
+  /// ``resolvedContext`` prepends ``ContextReference/projectMarkdown`` as the default first entry.
+  public let context: [ContextReference]?
+
   // MARK: - v4.0.0 Multi-Season / Multi-Language Fields
 
   /// Schema version identifier as declared by the parsed document
@@ -246,6 +254,7 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
     postGenerateHook: String? = nil,
     tts: TTSConfig? = nil,
     style: Style? = nil,
+    context: [ContextReference]? = nil,
     schemaVersion: Int? = nil,
     projectType: String? = nil,
     seasons: [SeasonDefinition]? = nil,
@@ -272,6 +281,7 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
     self.postGenerateHook = postGenerateHook
     self.tts = tts
     self.style = style
+    self.context = context
     self.schemaVersion = schemaVersion
     self.projectType = projectType
 
@@ -299,7 +309,7 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
     case type, title, author, created, updated, description, season
     case episodes, genre, tags, episodesDir, audioDir
     case filePattern, exportFormat, introFile, outroFile
-    case preGenerateHook, postGenerateHook, tts, style
+    case preGenerateHook, postGenerateHook, tts, style, context
     case schemaVersion, projectType, seasons, languages, variants, episodePath
   }
 
@@ -338,6 +348,7 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
     try container.encodeIfPresent(postGenerateHook, forKey: .postGenerateHook)
     try container.encodeIfPresent(tts, forKey: .tts)
     try container.encodeIfPresent(style, forKey: .style)
+    try container.encodeIfPresent(context, forKey: .context)
 
     try container.encode(ProjectSchemaVersion.current, forKey: .schemaVersion)
     try container.encodeIfPresent(projectType, forKey: .projectType)
@@ -376,6 +387,7 @@ public struct ProjectFrontMatter: Codable, Sendable, Equatable {
     postGenerateHook = try container.decodeIfPresent(String.self, forKey: .postGenerateHook)
     tts = try container.decodeIfPresent(TTSConfig.self, forKey: .tts)
     style = try container.decodeIfPresent(Style.self, forKey: .style)
+    context = try container.decodeIfPresent([ContextReference].self, forKey: .context)
 
     let decodedSchemaVersion = try container.decodeIfPresent(Int.self, forKey: .schemaVersion)
     schemaVersion = decodedSchemaVersion
@@ -510,6 +522,28 @@ extension ProjectFrontMatter {
     exportFormat ?? "m4a"
   }
 
+  /// Resolved format context references with ``ContextReference/projectMarkdown``
+  /// as the default first entry.
+  ///
+  /// - If `context` is `nil` or empty, returns ``ContextReference/defaultContext``.
+  /// - If `context` already includes a `PROJECT.md` reference (matched by name,
+  ///   case-insensitively, or by ``ContextReference/projectMarkdown``'s URL),
+  ///   returns `context` as-is.
+  /// - Otherwise prepends ``ContextReference/projectMarkdown`` ahead of the
+  ///   declared entries.
+  public var resolvedContext: [ContextReference] {
+    guard let context, !context.isEmpty else {
+      return ContextReference.defaultContext
+    }
+
+    let hasProjectMarkdown = context.contains { entry in
+      entry.name.caseInsensitiveCompare(ContextReference.projectMarkdown.name) == .orderedSame
+        || entry.url == ContextReference.projectMarkdown.url
+    }
+
+    return hasProjectMarkdown ? context : [ContextReference.projectMarkdown] + context
+  }
+
   /// Returns true if a TTS configuration is present.
   public var hasTTSConfig: Bool {
     tts != nil
@@ -563,6 +597,7 @@ extension ProjectFrontMatter {
       postGenerateHook: postGenerateHook,
       tts: tts,
       style: style,
+      context: context,
       schemaVersion: schemaVersion,
       projectType: projectType,
       seasons: seasons,
