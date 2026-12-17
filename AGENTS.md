@@ -58,7 +58,8 @@ SwiftProyecto is a Swift package providing **extensible, agentic discovery of co
 
 **⚠️ See [.claude/WORKFLOW.md](.claude/WORKFLOW.md) for complete workflow.**
 
-- **Development branch**: All work happens here
+- **Feature/fix branches**: Always check the checked-out branch, ensure `development` is up-to-date with `origin/development`, cut a fresh branch off `development`, and open a Pull Request into `development` so all CI tests run before merging
+- **Development branch**: Integration branch (receives PRs from feature branches; promotes to `main` via PR)
 - **Main branch**: Protected, PR-only (no direct pushes)
 - **Required CI checks**: Code Quality, macOS Unit Tests, Integration Tests
 - **Version strategy**: Semantic versioning (semver)
