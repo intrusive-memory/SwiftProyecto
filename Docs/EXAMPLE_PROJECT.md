@@ -13,6 +13,9 @@ episodesDir: episodes
 audioDir: audio
 filePattern: "*.fountain"
 exportFormat: m4a
+context:
+  - PROJECT.md: "https://github.com/intrusive-memory/SwiftProyecto/blob/main/Docs/PROJECT_MD_REFERENCE.md"
+  - VOX: "https://github.com/intrusive-memory/vox-format"
 ---
 
 # Meditations Podcast

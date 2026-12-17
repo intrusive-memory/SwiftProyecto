@@ -202,6 +202,13 @@ struct ValidateCommand: ParsableCommand {
           if frontMatter.postGenerateHook != nil {
             print("  Post-generate Hook: present")
           }
+          let resolvedContext = frontMatter.resolvedContext
+          if !resolvedContext.isEmpty {
+            print("  Context:")
+            for entry in resolvedContext {
+              print("    - \(entry.name): \(entry.url)")
+            }
+          }
 
           print()
           print("Body content: \(body.isEmpty ? "empty" : "\(body.count) characters")")
@@ -382,7 +389,8 @@ struct InitCommand: AsyncParsableCommand {
         filePattern: generatedFrontMatter.filePattern,
         exportFormat: generatedFrontMatter.exportFormat,
         preGenerateHook: existing.preGenerateHook,  // Preserve hooks
-        postGenerateHook: existing.postGenerateHook  // Preserve hooks
+        postGenerateHook: existing.postGenerateHook,  // Preserve hooks
+        context: existing.context  // Preserve format context pointers
       )
     } else {
       frontMatter = generatedFrontMatter
@@ -756,6 +764,14 @@ struct InfoCommand: ParsableCommand {
 
         if let tags = frontMatter.tags, !tags.isEmpty {
           print("  Tags: \(tags.joined(separator: ", "))")
+        }
+
+        let resolvedContext = frontMatter.resolvedContext
+        if !resolvedContext.isEmpty {
+          print("  Context:")
+          for entry in resolvedContext {
+            print("    - \(entry.name): \(entry.url)")
+          }
         }
 
         print("")

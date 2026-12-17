@@ -207,6 +207,7 @@ public struct FileCoordinationManager {
         postGenerateHook: result.postGenerateHook,
         tts: result.tts,
         style: mergedStyle,
+        context: result.context,
         schemaVersion: result.schemaVersion,
         projectType: result.projectType,
         seasons: result.seasons,

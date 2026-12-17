@@ -487,6 +487,7 @@ Additional notes and production information go here...
 - `audioDir`: Relative path for audio output (default: "audio")
 - `filePattern`: File discovery patterns (glob patterns or explicit files)
 - `exportFormat`: Audio export format (default: "m4a")
+- `context`: Ordered list of `name: url` format specification pointers (default first member: `PROJECT.md` reference; e.g., `VOX`, `GLOSA`)
 - `schemaVersion`: PROJECT.md schema version (stamped automatically on write; `5` is current)
 
 ### Cast Lives in CAST.md (SwiftReparto)

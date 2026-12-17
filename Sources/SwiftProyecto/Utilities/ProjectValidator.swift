@@ -88,6 +88,9 @@ public struct ProjectValidator {
     /// Number of variants defined, if any
     public let variantCount: Int?
 
+    /// Number of context format pointers defined, if any
+    public let contextCount: Int?
+
     public init(
       schemaVersion: Int = 3,
       fileType: String = "project",
@@ -95,7 +98,8 @@ public struct ProjectValidator {
       seasonNumbers: [Int]? = nil,
       languageCount: Int? = nil,
       languageCodes: [String]? = nil,
-      variantCount: Int? = nil
+      variantCount: Int? = nil,
+      contextCount: Int? = nil
     ) {
       self.schemaVersion = schemaVersion
       self.fileType = fileType
@@ -104,6 +108,7 @@ public struct ProjectValidator {
       self.languageCount = languageCount
       self.languageCodes = languageCodes
       self.variantCount = variantCount
+      self.contextCount = contextCount
     }
   }
 
@@ -134,7 +139,12 @@ public struct ProjectValidator {
       validateV3Structure(frontMatter, errors: &errors, warnings: &warnings, metadata: &metadata)
     }
 
-    // 4. Legacy cast detection (schema v5 removed the `cast:` key)
+    // 4. Context references validation (applies to all versions if present)
+    if let context = frontMatter.context {
+      validateContext(context, errors: &errors, warnings: &warnings)
+    }
+
+    // 5. Legacy cast detection (schema v5 removed the `cast:` key)
     if frontMatter.hasLegacyCastKey {
       warnings.append(
         """
@@ -165,6 +175,7 @@ public struct ProjectValidator {
     let languageCodes = frontMatter.languages?.map { $0.code }.sorted()
 
     let variantCount = frontMatter.variants?.count
+    let contextCount = frontMatter.context?.count
 
     return ValidationMetadata(
       schemaVersion: schemaVersion,
@@ -173,7 +184,8 @@ public struct ProjectValidator {
       seasonNumbers: seasonNumbers,
       languageCount: languageCount,
       languageCodes: languageCodes,
-      variantCount: variantCount
+      variantCount: variantCount,
+      contextCount: contextCount
     )
   }
 
@@ -364,6 +376,47 @@ public struct ProjectValidator {
       if language.code.isEmpty {
         errors.append("Language code cannot be empty")
       }
+    }
+  }
+
+  // MARK: - Context Validation
+
+  private func validateContext(
+    _ context: [ContextReference],
+    errors: inout [String],
+    warnings: inout [String]
+  ) {
+    var seenNames: Set<String> = []
+    var duplicateNames: [String] = []
+
+    for entry in context {
+      let trimmedName = entry.name.trimmingCharacters(in: .whitespacesAndNewlines)
+      let trimmedURL = entry.url.trimmingCharacters(in: .whitespacesAndNewlines)
+
+      if trimmedName.isEmpty {
+        errors.append("Context entry name cannot be empty")
+      } else {
+        let normalizedName = trimmedName.lowercased()
+        if !seenNames.insert(normalizedName).inserted && !duplicateNames.contains(trimmedName) {
+          duplicateNames.append(trimmedName)
+        }
+      }
+
+      if trimmedURL.isEmpty {
+        errors.append("Context entry '\(entry.name)' URL cannot be empty")
+      } else if let parsedURL = URL(string: trimmedURL), parsedURL.scheme != nil {
+        // Valid URL with scheme
+      } else {
+        warnings.append(
+          "Context entry '\(entry.name)' URL '\(entry.url)' does not appear to be a valid URL with scheme"
+        )
+      }
+    }
+
+    if !duplicateNames.isEmpty {
+      errors.append(
+        "Duplicate context names: \(duplicateNames.sorted().joined(separator: ", "))"
+      )
     }
   }
 }
