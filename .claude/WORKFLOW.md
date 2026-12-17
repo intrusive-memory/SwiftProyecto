@@ -11,29 +11,36 @@ This document defines the **mandatory** development workflow for all Stovak Swif
 
 ### Rules
 
-1. **ALWAYS work on the `development` branch** for all changes
-2. **NEVER commit directly to `main`**
-3. If not on `development`, switch to it before making changes:
-   ```bash
-   git checkout development
-   git pull origin development
-   ```
+1. **Always check the checked-out branch and sync `development` first** (`git fetch origin && git checkout development && git pull origin development`)
+2. **Develop on a fresh feature/fix/mission branch created from an up-to-date `development` branch** (e.g., `git checkout -b feat/<name>`)
+3. **NEVER commit directly to `main`** (and avoid pushing changes directly onto `development` without CI)
+4. **Open a Pull Request targeting `development`** so the full CI test pipeline runs on every change before it merges into `development`
+5. **Promote `development` → `main` via Pull Request** once ready for release
 
 ## Development Cycle
 
-### 1. Make Changes
+### 1. Cut a Fresh Branch from `development`
 
-Work on the `development` branch:
+```bash
+git fetch origin
+git checkout development
+git pull origin development
+git checkout -b feat/<short-name>
+```
+
+### 2. Make Changes
+
+Work on your feature branch:
 - Write code
 - Add tests
 - Update documentation (CHANGELOG.md, README.md if needed)
 
-### 2. Commit Changes
+### 3. Commit Changes
 
 When ready to commit:
 
 ```bash
-git add .
+git add <files>
 git commit -m "$(cat <<'EOF'
 <type>: <Short description>
 
@@ -55,37 +62,48 @@ EOF
 - `chore`: Maintenance tasks (dependencies, config, etc.)
 - `perf`: Performance improvements
 
-### 3. Push to Remote
+### 4. Push and Open Pull Request into `development`
+
+Push the feature branch and open a pull request targeting `development` so all CI tests run against the branch:
 
 ```bash
-git push origin development
-```
-
-### 4. Create Pull Request
-
-When the feature is complete and ready for review:
-
-```bash
-gh pr create --base main --head development \
+git push -u origin feat/<short-name>
+gh pr create --base development --head feat/<short-name> \
   --title "<type>: <Description>" \
   --body "$(cat <<'EOF'
 ## Summary
 - <Bullet point summary of changes>
 
-## Changes
-- <Detailed list of what changed>
-
-## Testing
-- <What tests were added/updated>
-- <Test results summary>
-
-## Breaking Changes
-- <List any breaking changes, or "None">
+## Test plan
+- [ ] <Specific verification steps>
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 EOF
 )"
 ```
+
+Queue auto-merge (`gh pr merge <PR_NUMBER> --auto --merge`) so the PR merges into `development` once all required CI checks pass.
+
+### 5. Promote `development` → `main` (Release Gate)
+
+When `development` is ready to promote to `main`:
+
+```bash
+gh pr create --base main --head development \
+  --title "Development → Main" \
+  --body "$(cat <<'EOF'
+## Summary
+- <Bullet point summary of changes>
+
+## Test plan
+- [ ] All CI checks pass on GitHub Actions
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+EOF
+)"
+```
+
+Never auto-merge into `main`; wait for CI to go green and merge manually.
 
 ### 5. Wait for CI
 

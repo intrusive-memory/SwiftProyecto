@@ -13,7 +13,7 @@ updated: 2026-11-23
     <img src="https://img.shields.io/badge/Swift-6.2+-orange.svg" />
     <img src="https://img.shields.io/badge/Platform-iOS%2026.0+%20|%20macOS%2026.0+-lightgrey.svg" />
     <img src="https://img.shields.io/badge/License-MIT-blue.svg" />
-    <img src="https://img.shields.io/badge/Version-5.5.2-green.svg" />
+    <img src="https://img.shields.io/badge/Version-5.5.2--dev-green.svg" />
 </p>
 
 **SwiftProyecto** is a Swift package providing **extensible, agentic discovery** of content projects and their components. It enables AI coding agents to understand project structure, intent, and composition in a single pass through structured metadata stored in PROJECT.md front matter.
@@ -487,6 +487,7 @@ Additional notes and production information go here...
 - `audioDir`: Relative path for audio output (default: "audio")
 - `filePattern`: File discovery patterns (glob patterns or explicit files)
 - `exportFormat`: Audio export format (default: "m4a")
+- `context`: Ordered list of `name: url` format specification pointers (default first member: `PROJECT.md` reference; e.g., `VOX`, `GLOSA`)
 - `schemaVersion`: PROJECT.md schema version (stamped automatically on write; `5` is current)
 
 ### Cast Lives in CAST.md (SwiftReparto)
