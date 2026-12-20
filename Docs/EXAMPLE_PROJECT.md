@@ -1,18 +1,22 @@
 ---
 type: project
 schemaVersion: 5
-title: Podcast Meditations: Mindfulness and Self-Care
+title: "Podcast Meditations: Mindfulness and Self-Care"
 author: Tom Stovall
 created: 2025-01-25T00:00:00Z
-description: The "Podcast Meditations: Mindfulness and Self-Care" project is a compilation of mindfulness-focused podcast episodes designed to promote mental well-bedependent care. It includes assets, episode scripts, and various files organized into directories for easy navigation and content management.
-season: 1
-episodes: 365
+description: "The \"Podcast Meditations: Mindfulness and Self-Care\" project is a compilation of mindfulness-focused podcast episodes designed to promote mental well-bedependent care. It includes assets, episode scripts, and various files organized into directories for easy navigation and content management."
+seasons:
+  - number: 1
+    episodes: 365
 genre: Documentary
 tags: [mindfulness, self-care, mental health, meditation, well-being]
 episodesDir: episodes
 audioDir: audio
 filePattern: "*.fountain"
 exportFormat: m4a
+context:
+  - PROJECT.md: "https://github.com/intrusive-memory/SwiftProyecto/blob/main/Docs/PROJECT_MD_REFERENCE.md"
+  - VOX: "https://github.com/intrusive-memory/vox-format"
 ---
 
 # Meditations Podcast

@@ -265,6 +265,12 @@ public struct ProjectMarkdownParser {
       }
     }
 
+    // Format context pointers (PROJECT.md reference is always the default first entry)
+    yaml += "context:\n"
+    for entry in frontMatter.resolvedContext {
+      yaml += "  - \(escapeYAMLString(entry.name)): \(escapeYAMLString(entry.url))\n"
+    }
+
     // App-specific settings sections (at root level)
     if !frontMatter.appSections.isEmpty {
       for (key, value) in frontMatter.appSections.sorted(by: { $0.key < $1.key }) {

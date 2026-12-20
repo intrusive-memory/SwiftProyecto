@@ -10,6 +10,8 @@ updated: 2026-08-02
 Complete, working examples of PROJECT.md files demonstrating various v4.0.0 schema patterns.
 
 > **Schema v5 note**: these are historical v4 examples. Under the current schema (v5, SwiftProyecto 5.0.0) the `cast:` blocks shown below no longer belong in PROJECT.md — the roster lives in a sibling `CAST.md`, owned by [SwiftReparto](https://github.com/intrusive-memory/SwiftReparto), and `proyecto migrate` moves a legacy block over. Everything else in these examples (seasons, languages, variants, TTS) is unchanged in v5; new files are stamped `schemaVersion: 5`.
+>
+> **Known errors in these examples**: `tts.provider` and `tts.voiceLanguage` are ignored (use `providerId` and `languageCode`), `episodePath` variables are written `<season>`, `<episode>`, `<language>` and `<ext>` rather than in braces, and a master file also needs `projectType: overview`. For current syntax, see [PROJECT_MD_REFERENCE_v4.md](PROJECT_MD_REFERENCE_v4.md).
 
 ---
 

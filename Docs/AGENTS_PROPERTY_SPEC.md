@@ -1,5 +1,7 @@
 # AGENTS Property in PROJECT.md Front Matter
 
+> **Status**: `agents:` is a valid PROJECT.md key today, and the [Agent Contract](#agent-contract) applies to it. The typed API described below (`ProjectFrontMatter.agents`, `hasAgentInstructions`, `ProjectModel.agentInstructions`) is **not implemented yet**. SwiftProyecto keeps `agents` as an unknown top-level key: its text survives a parse and write, but it is written with the other unknown keys at the end of the front matter, as a quoted string rather than a `|` block. See [Other Top-Level Keys](PROJECT_MD_REFERENCE_v4.md#other-top-level-keys).
+
 ## Summary
 
 Add an `agents` property to `ProjectFrontMatter` that contains freeform instructions for AI agents processing the project. When an agent parses a `PROJECT.md` file, the `agents` content must be surfaced prominently — it is the project author's direct communication channel to any AI agent that encounters the project.
@@ -16,6 +18,7 @@ Add an `agents` property to `ProjectFrontMatter`:
 
 ```yaml
 ---
+schemaVersion: 5
 type: project
 title: Therapist GPT
 author: Tom Stovall
@@ -102,6 +105,7 @@ When `ProjectMarkdownParser.write(frontMatter:body:to:)` serializes back to YAML
 
 ```yaml
 ---
+schemaVersion: 5
 type: project
 title: Daily Dao
 author: Tom Stovall
@@ -115,16 +119,14 @@ agents: |
 
   When generating audio, insert a 3-second pause between the chapter number
   announcement and the body reading.
-episodes: 81
+seasons:
+  - number: 1
+    episodes: 81
 genre: Philosophy
 episodesDir: episodes
 audioDir: audio
 filePattern: ["*.fountain"]
 exportFormat: m4a
-cast:
-  - character: NARRATOR
-    voices:
-      voxalta: zoe
 ---
 ```
 
