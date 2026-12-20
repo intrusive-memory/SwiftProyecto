@@ -107,7 +107,7 @@ AI agents and apps consume PROJECT.md metadata to understand project structure a
 
 - **[Docs/INTEGRATION_GUIDE.md](Docs/INTEGRATION_GUIDE.md)** — **Start here.** Complete guide for developers integrating SwiftProyecto, including how to generate PROJECT.md from a directory, read/write files, and access project metadata programmatically.
 
-- **[Docs/PROJECT_MD_REFERENCE.md](Docs/PROJECT_MD_REFERENCE.md)** — Quick-reference guide to PROJECT.md front matter schema with field tables, examples, validation rules, and voice provider keys.
+- **[Docs/PROJECT_MD_REFERENCE_v4.md](Docs/PROJECT_MD_REFERENCE_v4.md)** — Full PROJECT.md front matter specification (schema 5). [Docs/PROJECT_MD_REFERENCE.md](Docs/PROJECT_MD_REFERENCE.md) is the quick reference.
 
 - **[AGENTS.md](AGENTS.md)** — Comprehensive API documentation for AI coding agents and developers.
 

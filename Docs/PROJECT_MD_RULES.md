@@ -48,7 +48,7 @@ PROJECT.md declares **no `cast:` key**. `ProjectFrontMatter.cast`, `ProjectDisco
 
 - **Read/write cast** via SwiftReparto's `CastMember` and parser, or the `reparto` CLI. Only SwiftReparto serializes `CAST.md`.
 - **Provider-preserving merges** (the old `mergingCast` concern) are SwiftReparto's gap-filling `[CastMember].merging(_:)`.
-- **A legacy `cast:` block** found in an older PROJECT.md is preserved verbatim as an unknown key — never modify it in place; migrate it out with `proyecto migrate` (which delegates to `reparto import` and only rewrites PROJECT.md after the transfer is verified, with a `PROJECT.md.bak` backup).
+- **A legacy `cast:` block** found in an older PROJECT.md is preserved as an unknown key (a full rewrite keeps its contents but reformats and moves it) — never modify it in place; migrate it out with `proyecto migrate` (which delegates to `reparto import` and only rewrites PROJECT.md after the transfer is verified, with a `PROJECT.md.bak` backup).
 
 ## Writing PROJECT.md
 
@@ -73,7 +73,7 @@ Every write stamps `schemaVersion: 5` (`ProjectSchemaVersion.current`) — a leg
 ## Why These Rules Matter
 
 1. **Format consistency** - YAML serialization handled uniformly
-2. **Validation** - SwiftProyecto validates before writing
+2. **Validation** - Required fields and types are checked on parse. `write` itself doesn't run `ProjectValidator`, so run `proyecto validate` after a change
 3. **Atomic writes** - Prevents file corruption
 4. **Future evolution** - Format can change without breaking clients
 5. **Data loss prevention** - a legacy `cast:` block is only ever removed after its contents are verifiably in CAST.md

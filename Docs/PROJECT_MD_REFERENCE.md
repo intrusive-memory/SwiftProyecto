@@ -6,7 +6,9 @@ type: reference
 
 Quick-reference guide for the YAML front matter syntax used in PROJECT.md files.
 
-**See Also**: [AGENTS.md](../AGENTS.md) for comprehensive documentation, [EXAMPLE_PROJECT.md](../EXAMPLE_PROJECT.md) for a complete working example.
+> The full schema 5 specification is [PROJECT_MD_REFERENCE_v4.md](PROJECT_MD_REFERENCE_v4.md), which also covers seasons, languages, variants, TTS and style. If the two disagree, follow that one.
+
+**See Also**: [AGENTS.md](../AGENTS.md) for comprehensive documentation, [EXAMPLE_PROJECT.md](EXAMPLE_PROJECT.md) for a complete working example.
 
 ---
 
@@ -39,7 +41,7 @@ The front matter is delimited by `---` markers and contains YAML key-value pairs
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `type` | String | ✅ Yes | Always set to `"project"` |
+| `type` | String | ✅ Yes | `"project"`, or `"overview"` for a master index |
 | `title` | String | ✅ Yes | Project title (e.g., "Podcast Meditations") |
 | `author` | String | ✅ Yes | Project creator/author name |
 | `created` | ISO 8601 Timestamp | ✅ Yes | Project creation date (e.g., `2025-01-25T00:00:00Z`) |
@@ -60,7 +62,7 @@ The front matter is delimited by `---` markers and contains YAML key-value pairs
 |-------|------|---------|-------------|
 | `episodesDir` | String | `"episodes"` | Directory containing episode files |
 | `audioDir` | String | `"audio"` | Output directory for generated audio |
-| `filePattern` | String or Array | `["*.fountain", "*.fdx", "*.highland"]` | File pattern(s) to match screenplay files (default matches all SwiftCompartido-readable formats: Fountain, Final Draft, Highland) |
+| `filePattern` | String or Array | `"*.fountain"` | File pattern(s) to match screenplay files. List the other formats to include them: `["*.fountain", "*.fdx", "*.highland"]` |
 | `exportFormat` | String | `"m4a"` | Audio export format (e.g., `"m4a"`, `"mp3"`, `"wav"`) |
 
 ### Workflow Hooks (Optional)
@@ -207,7 +209,7 @@ myapp:
 ## Validation Rules
 
 ### Required Fields
-- `type` must be `"project"`
+- `type` must be `"project"` or `"overview"`
 - `title`, `author`, `created` must be non-empty
 - `created` must be valid ISO 8601 timestamp (e.g., `2025-01-25T00:00:00Z`)
 
@@ -256,7 +258,7 @@ audioDir: season-2/audio
 ## See Also
 
 - **[AGENTS.md](../AGENTS.md)** — Comprehensive documentation for AI agents
-- **[EXAMPLE_PROJECT.md](../EXAMPLE_PROJECT.md)** — Complete working example
+- **[EXAMPLE_PROJECT.md](EXAMPLE_PROJECT.md)** — Complete working example
 - **[Docs/EXTENDING_PROJECT_MD.md](EXTENDING_PROJECT_MD.md)** — How to add app-specific settings
 - **[Swift API Reference](../Sources/SwiftProyecto/Models/ProjectFrontMatter.swift)** — Source code definitions
 
